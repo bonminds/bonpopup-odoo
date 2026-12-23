@@ -1,0 +1,101 @@
+.o_bonpopup {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    background: #f9fafb;
+    overflow: hidden;
+
+    .o_bonpopup_bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 10px 16px;
+        background: #fff;
+        border-bottom: 1px solid #e5e7eb;
+    }
+    .o_bonpopup_title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        img { width: 28px; height: 28px; border-radius: 7px; }
+    }
+    .o_bonpopup_bar_tools {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .o_bonpopup_site { width: auto; max-width: 260px; }
+
+    .o_bonpopup_frame {
+        flex: 1 1 auto;
+        width: 100%;
+        min-height: 0;
+        border: 0;
+        display: block;
+    }
+    .o_bonpopup_center {
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .o_bonpopup_page {
+        flex: 1 1 auto;
+        overflow: auto;
+        padding: 24px 16px 48px;
+    }
+    .o_bonpopup_card {
+        max-width: 760px;
+        margin: 0 auto 16px;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        padding: 24px;
+    }
+    .o_bonpopup_hero {
+        h1 { font-size: 1.6rem; font-weight: 700; margin: 0 0 8px; }
+        .lead { font-size: 1.05rem; color: #4b5563; }
+    }
+    .o_bonpopup_points {
+        margin: 12px 0 20px;
+        padding-left: 20px;
+        color: #374151;
+        line-height: 1.7;
+    }
+    .o_bonpopup_actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    .o_bonpopup_manual summary {
+        cursor: pointer;
+        font-weight: 600;
+    }
+    .o_bonpopup_manual .o_bonpopup_settings {
+        border: 0;
+        padding: 16px 0 0;
+        margin: 0;
+    }
+    .o_bonpopup_settings {
+        display: grid;
+        gap: 12px;
+        h2 { font-size: 1.15rem; font-weight: 600; margin: 0 0 4px; overflow-wrap: anywhere; }
+    }
+    .o_bonpopup_field { max-width: 420px; }
+    .o_bonpopup_conn {
+        border-top: 1px solid #e5e7eb;
+        padding-top: 12px;
+    }
+
+    @media (max-width: 576px) {
+        .o_bonpopup_card { padding: 18px; }
+        .o_bonpopup_hero h1 { font-size: 1.3rem; }
+    }
+}
