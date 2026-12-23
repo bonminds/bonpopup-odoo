@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Loads popup.js on every page of a connected website. Which popups show,
+         and on which pages, is decided by BonPopup (the site's script tag never changes). -->
+    <template id="bonpopup_script" name="BonPopup script" inherit_id="website.layout">
+        <xpath expr="//head" position="inside">
+            <t t-set="bonpopup_site" t-value="website and website.bonpopup_script_site_id()"/>
+            <script t-if="bonpopup_site" async="async" data-cfasync="false"
+                    t-att-src="website.bonpopup_server_url() + '/popup.js'"
+                    t-att-data-site-id="bonpopup_site"/>
+        </xpath>
+    </template>
+</odoo>
