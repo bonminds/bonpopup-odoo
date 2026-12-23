@@ -25,7 +25,7 @@ an account is needed, and popups are loaded from its servers.
 """,
     "author": "BonMinds",
     "website": "https://bonpopup.com",
-    "support": "support@bonpopup.com",
+    "support": "akhil@bonminds.com",
     "license": "LGPL-3",
     "depends": ["website"],
     "data": [
