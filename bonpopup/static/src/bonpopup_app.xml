@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="bonpopup.App">
+        <div class="o_action o_bonpopup">
+            <div class="o_bonpopup_bar">
+                <div class="o_bonpopup_title">
+                    <img src="/bonpopup/static/description/icon.png" alt=""/>
+                    <span>BonPopup</span>
+                </div>
+                <div class="o_bonpopup_bar_tools" t-if="data">
+                    <select t-if="data.websites.length > 1" class="form-select form-select-sm o_bonpopup_site"
+                            aria-label="Website" t-on-change="changeWebsite">
+                        <t t-foreach="data.websites" t-as="w" t-key="w.id">
+                            <option t-att-value="w.id" t-att-selected="w.id === data.website_id" t-esc="w.name"/>
+                        </t>
+                    </select>
+                    <button t-if="data.connected and !state.settings" class="btn btn-secondary btn-sm" t-on-click="openSettings">Settings</button>
+                    <button t-if="state.settings" class="btn btn-secondary btn-sm" t-on-click="closeSettings">Back to BonPopup</button>
+                </div>
+            </div>
+
+            <div t-if="state.loading" class="o_bonpopup_center">
+                <i class="fa fa-circle-o-notch fa-spin fa-2x text-muted" aria-hidden="true"/>
+                <span class="visually-hidden">Loading</span>
+            </div>
+
+            <div t-elif="state.error" class="o_bonpopup_page">
+                <div class="alert alert-danger" role="alert" t-esc="state.error"/>
+            </div>
+
+            <!-- Connected: the BonPopup screen -->
+            <iframe t-elif="data.connected and !state.settings" t-ref="frame" class="o_bonpopup_frame"
+                    t-att-src="data.app_url" title="BonPopup" referrerpolicy="no-referrer"
+                    allow="clipboard-write"/>
+
+            <!-- Settings (connected or not) -->
+            <div t-elif="state.settings" class="o_bonpopup_page">
+                <t t-call="bonpopup.Settings"/>
+            </div>
+
+            <!-- Not connected: welcome -->
+            <div t-else="" class="o_bonpopup_page">
+                <div class="o_bonpopup_card o_bonpopup_hero">
+                    <h1>Popups that grow your list and your sales</h1>
+                    <p class="lead">
+                        Connect <strong t-esc="data.website_url"/> to BonPopup. Your popups show on every page straight away:
+                        no code to paste.
+                    </p>
+                    <ul class="o_bonpopup_points">
+                        <li>Email capture, promo codes, exit intent, countdowns and spin to win.</li>
+                        <li>Manage popups, pages and publishing right here in Odoo.</li>
+                        <li t-if="data.ecommerce">Odoo eCommerce: AI popups use your real products and promo codes (read-only; no customer or order data).</li>
+                    </ul>
+                    <p class="text-muted small">
+                        BonPopup (bonpopup.com) is an external service. Connecting sends it your website address<t t-if="data.ecommerce">,
+                        and once a day your published products, shop categories and active promo codes</t>.
+                    </p>
+                    <div class="o_bonpopup_actions">
+                        <button class="btn btn-primary btn-lg" t-on-click="connect" t-att-disabled="state.busy === 'connect'">
+                            <i t-if="state.busy === 'connect'" class="fa fa-circle-o-notch fa-spin me-2" aria-hidden="true"/>
+                            Connect to BonPopup
+                        </button>
+                        <span class="text-muted small">No account yet? You can create one on the next screen. It's free.</span>
+                    </div>
+                    <div t-if="data.last_error" class="alert alert-warning mt-3 mb-0" role="alert" t-esc="data.last_error"/>
+                </div>
+
+                <details class="o_bonpopup_card o_bonpopup_manual">
+                    <summary>Already have a Site ID? Enter it instead</summary>
+                    <t t-call="bonpopup.Settings"/>
+                </details>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="bonpopup.Settings">
+        <div class="o_bonpopup_card o_bonpopup_settings">
+            <h2>Settings for <t t-esc="data.website_url"/></h2>
+
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="bonpopup_enabled"
+                       t-att-checked="data.enabled" t-att-disabled="!!state.busy" t-on-change="() => this.toggle('enabled')"/>
+                <label class="form-check-label" for="bonpopup_enabled">Show BonPopup popups on this website</label>
+            </div>
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="bonpopup_hide_internal"
+                       t-att-checked="data.hide_internal" t-att-disabled="!!state.busy" t-on-change="() => this.toggle('hide_internal')"/>
+                <label class="form-check-label" for="bonpopup_hide_internal">Hide popups for logged-in employees</label>
+            </div>
+
+            <div t-if="!data.connected" class="o_bonpopup_field">
+                <label for="bonpopup_site_id" class="form-label">Site ID</label>
+                <div class="input-group">
+                    <input id="bonpopup_site_id" class="form-control" placeholder="site_ab12cd34" t-model="state.siteId" autocomplete="off"/>
+                    <button class="btn btn-secondary" t-on-click="saveSiteId" t-att-disabled="!!state.busy">Save</button>
+                </div>
+                <div class="form-text">From My Products → Websites on BonPopup. Connecting does this for you.</div>
+            </div>
+
+            <div t-if="data.connected" class="o_bonpopup_conn">
+                <p class="mb-1">Connected · Site ID <code t-esc="data.site_id"/></p>
+                <p t-if="data.ecommerce" class="text-muted small mb-1">
+                    Store data: <t t-esc="data.counts.products"/> products, <t t-esc="data.counts.categories"/> categories,
+                    <t t-esc="data.counts.coupons"/> promo codes<t t-if="data.synced_at">, sent <t t-esc="formatDate(data.synced_at)"/></t>.
+                </p>
+                <div t-if="data.last_error" class="alert alert-warning py-2" role="alert" t-esc="data.last_error"/>
+                <div class="o_bonpopup_actions">
+                    <button t-if="data.ecommerce" class="btn btn-secondary" t-on-click="sync" t-att-disabled="!!state.busy">
+                        <i t-if="state.busy === 'sync'" class="fa fa-circle-o-notch fa-spin me-2" aria-hidden="true"/>Sync now
+                    </button>
+                    <button class="btn btn-outline-danger" t-on-click="disconnect" t-att-disabled="!!state.busy">Disconnect</button>
+                </div>
+                <p class="text-muted small mt-2 mb-0">Disconnecting keeps your popups in BonPopup. They keep showing until you switch them off above.</p>
+            </div>
+        </div>
+    </t>
+
+</templates>
